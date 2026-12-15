@@ -1,0 +1,40 @@
+@font-face{font-family:"Cascadia Mono";src:local("Cascadia Mono"),local("Cascadia Mono Regular");font-style:normal;font-weight:400;font-display:swap}
+:root{--green:#00ed00;--purple:#e000e8;--bg:#000;--panel:#030303}*{box-sizing:border-box}html{background:var(--bg);color:var(--purple);font-family:"Cascadia Mono","Cascadia Code",monospace}body{margin:0;min-height:100vh;background:#000}a{color:inherit;text-decoration:none}.header{height:74px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 18px;font-size:clamp(15px,2.1vw,24px);letter-spacing:.02em;text-transform:uppercase}.subhead{text-align:center;margin:20px auto 0;font-size:clamp(12px,1.3vw,16px);padding:0 12px}.grid{width:min(86%,1120px);margin:34px auto 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}.tile{border:2px solid var(--green);min-width:0;padding:10px;background:#000;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:stretch;transition:box-shadow .18s,transform .18s}.tile.link:hover{box-shadow:0 0 15px #00ed0088;transform:translateY(-2px)}.tile img{display:block;width:100%;height:220px;object-fit:cover;background:#090909}.tile .tile-label{text-align:center;font-size:clamp(14px,1.8vw,22px);padding:12px 2px 1px;overflow-wrap:anywhere}.error-tile{cursor:default}.error-tile img{filter:saturate(1.05)}.notes-grid .tile{min-height:84px;justify-content:center;padding:10px 12px;cursor:pointer}.note-meta{font-size:clamp(13px,1.7vw,21px);line-height:1.55}.page-nav{width:min(86%,1120px);margin:0 auto 30px;display:flex;justify-content:space-between;gap:14px;font-size:14px}.page-nav a{border:1px solid var(--green);padding:8px 12px}.page-nav a:hover{background:#071007}.modal-backdrop{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.open{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#020202;border:2px solid var(--green);padding:18px;box-shadow:0 0 25px #00ed0044;position:relative}.modal h2{font-size:clamp(17px,2vw,24px);font-weight:400;margin:0 38px 16px 0}.modal .close{position:absolute;right:12px;top:8px;border:1px solid var(--green);background:#000;color:var(--purple);font:inherit;font-size:18px;padding:3px 10px;cursor:pointer}.modal img{width:100%;max-height:340px;object-fit:contain;background:#080808;border:1px solid #174b17;margin-bottom:14px}.modal textarea{display:block;width:100%;min-height:170px;resize:vertical;background:#000;color:var(--purple);border:1px solid var(--green);padding:12px;font:inherit;line-height:1.5;outline:none}.modal textarea::placeholder{color:#9e3aa2}.modal .meta-line{font-size:13px;margin:0 0 12px}.modal .save-hint{font-size:12px;color:#a94eac;margin-top:8px}.back-link{color:var(--purple)}@media(max-width:720px){.grid{width:90%;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:24px}.tile img{height:170px}.header{min-height:74px;height:auto}.notes-grid .tile{min-height:78px}.page-nav{width:90%}}@media(max-width:460px){.grid{grid-template-columns:1fr;width:min(88%,360px)}.tile img{height:210px}.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-nav{font-size:12px}}
+.filters{width:min(86%,1120px);margin:28px auto 0;display:flex;flex-direction:column;gap:12px}
+.filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.filter-label{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--green);background:#000;color:var(--purple);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer;transition:background .15s}
+.chip:hover{background:#071007}
+.chip.active{background:var(--green);color:#000}
+.filters input,.filters select{background:#000;color:var(--purple);border:1px solid var(--green);font:inherit;font-size:14px;padding:6px 8px;color-scheme:dark}
+.filter-count{margin:0;font-size:12px;color:#a94eac}
+.notes-list{width:min(86%,1120px);margin:24px auto 40px;display:flex;flex-direction:column;gap:16px}
+.note{border:2px solid var(--green);background:#000}
+.note[hidden]{display:none}
+.note.open{box-shadow:0 0 15px #00ed0044}
+.note-head{width:100%;display:flex;align-items:center;gap:16px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:14px 16px;cursor:pointer}
+.note-head:hover{background:#071007}
+.note-title{font-size:clamp(15px,1.8vw,22px);flex:0 0 auto}
+.note-meta{font-size:clamp(12px,1.3vw,16px);flex:1;min-width:0;overflow-wrap:anywhere;opacity:.85}
+.note-chev{flex:0 0 auto;font-size:22px;line-height:1;width:1.2em;text-align:center}
+.note-body{padding:4px 16px 18px;border-top:1px solid #174b17;line-height:1.6;font-size:15px}
+.note-body[hidden]{display:none}
+.note-body p{margin:12px 0 0}
+.notes-empty{text-align:center;padding:30px 0;margin:0}
+@media(max-width:720px){.filters,.notes-list{width:90%}.note-head{flex-wrap:wrap;gap:6px 12px}.note-meta{order:3;flex-basis:100%}.note-chev{margin-left:auto}}
+.filters,.notes-list,.filters *,.note-head,.note-body,.note-body *{font-family:"Cascadia Mono","Cascadia Code",monospace;font-weight:400;font-style:normal}
+.note-head,.note-body,.note-body p,.filters label,.filters input,.filters select,.filter-label,.notes-empty{color:var(--purple)}
+.note-body a{color:var(--purple);text-decoration:underline;overflow-wrap:anywhere}
+.note-body p{overflow-wrap:anywhere}
+.note-img{display:block;margin:14px 0 0}
+.note-body img{display:block;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;background:#080808;border:1px solid #174b17}
+.collage-wrap{width:100%;max-width:792px;overflow:hidden;margin:14px auto 0}
+.note-body .collage{transform-origin:0 0;border-collapse:collapse;table-layout:fixed;background:#000}
+.note-body .collage td{box-sizing:border-box;padding:6.67px;border:0;vertical-align:top;background:#000}
+.note-body .collage p{margin:0;line-height:1}
+.note-body .collage .ce{height:14.67px}
+.note-body .collage .ct{font-size:18.67px}
+.note-body .collage .ct-title{font-size:21.33px;text-align:center}
+.note-body .collage img{display:block;max-width:none;max-height:none;border:0;background:none}
+.note-body img.purple-gif{filter:url(#purple-duotone)}
